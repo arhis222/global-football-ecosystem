@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Global Football Ecosystem</title>
+<link rel="stylesheet" href="css/style.css?v=7" />
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <div class="brand-mark">FB</div>
+    <div>
+      <div class="brand-title">The Global Football Ecosystem</div>
+    </div>
+  </div>
+  <nav class="main-nav" id="main-nav">
+    <button class="nav-btn active" data-page="transfers">Transfers</button>
+    <button class="nav-btn" data-page="clubs">Clubs</button>
+    <button class="nav-btn" data-page="fanbase">Global Fan Base</button>
+  </nav>
+  <button type="button" id="theme-toggle" class="quiet-button" aria-label="Switch between light and dark theme">🌙</button>
+</header>
+
+<div class="viz-tooltip" id="global-tooltip"></div>
+
+<!-- ==================== PAGE 1: TRANSFERS ==================== -->
+<section class="page-section active" id="page-transfers">
+  <div class="hero hero-transfers">
+    <div class="hero-tag">Chapter 1</div>
+    <h1>Football transfers<br>over time<span class="title-dot">.</span></h1>
+    <p class="lead">Explore the clubs and record fees behind 63 selected transfers from 1982 to 2023.</p>
+  </div>
+
+  <div class="filter-bar" aria-label="Transfer filters">
+    <div class="filter-intro">Explore the sample <span>Filters update every chart below</span></div>
+    <div class="control-group"><label for="transfer-period">Period</label><select id="transfer-period"><option value="all">1982–2023 · All years</option><option value="1982-2009">1982–2009</option><option value="2010-2016">2010–2016</option><option value="2017-2023">2017–2023</option></select></div>
+    <div class="control-group"><label for="transfer-country">Country</label><select id="transfer-country"><option value="all">All countries</option></select></div>
+    <div class="control-group"><label for="network-league-filter">League</label><select id="network-league-filter"><option value="all">All leagues</option></select></div>
+    <button class="quiet-button" id="transfer-reset">Reset filters</button>
+  </div>
+  <div class="kpi-row" id="transfer-kpis"></div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <div class="panel-title">League-to-League Transfer Flow</div>
+        <div class="panel-desc">Cross-league moves in this sample. Arc length shows outgoing transfers; ribbon ends show each direction. Switch between transfer count and total fees.</div>
+      </div>
+      <div class="control-group">
+        <label>Measure</label>
+        <div class="toggle-group" id="flow-metric-toggle">
+          <button class="toggle-btn active" data-val="count">Number of Transfers</button>
+          <button class="toggle-btn" data-val="value">Transfer Value</button>
+        </div>
+      </div>
+    </div>
+    <div id="chord-viz" style="min-height:560px;"></div>
+    <div class="chord-explainer">
+      <svg viewBox="0 0 280 110" width="240" height="94" aria-hidden="true">
+        <rect x="24" y="18" width="16" height="70" rx="3" fill="var(--accent)"/>
+        <rect x="240" y="35" width="16" height="36" rx="3" fill="var(--accent-2)"/>
+        <path d="M40,18 C140,18 150,35 240,35 L240,71 C150,71 140,88 40,88 Z" fill="var(--accent)" fill-opacity="0.55"/>
+        <text x="32" y="104" text-anchor="middle" font-size="11" fill="var(--text-dim)">League A</text>
+        <text x="248" y="104" text-anchor="middle" font-size="11" fill="var(--text-dim)">League B</text>
+        <text x="90" y="12" text-anchor="middle" font-size="10" fill="var(--text-dim)">wide end: larger flow</text>
+        <text x="195" y="82" text-anchor="middle" font-size="10" fill="var(--text-dim)">narrow: smaller</text>
+      </svg>
+      <p class="hint" style="max-width:380px; margin-top:0;">How to read it: each arc is a league. One ribbon connects two leagues — its width at each end shows the outgoing count or total fee for that direction, depending on the selected measure. The ribbon's color matches the larger direction. Transfers within the same league are excluded.</p>
+    </div>
+    <div class="chart-note">Why this chart: the number of transfers, or their total fee in value mode, is quantitative (ratio scale). It controls the angular span / arc length of each league and the widths of the ribbon ends — a use of size, not x/y position. The league itself is nominal and uses hue, which helps us group and select flows; a ribbon takes the color of the league with the larger outgoing flow for that pair. The layout around the circle identifies leagues but isn't a numeric axis. Crossings and curved widths make exact comparison harder than in a bar chart, which is why the tooltip gives both direction's values directly.</div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <div class="panel-title">What did each player cost?</div>
+        <div class="panel-desc">One dot = one transfer. Higher dots mean higher reported fees. Hover for the fee basis; initial fees are used where identified. Historical conversions and reported estimates vary between sources.</div>
+      </div>
+    </div>
+    <div id="history-viz" style="min-height:440px;"></div>
+    <div id="history-legend" class="chip-row" style="margin-top:14px; justify-content:center;"></div>
+    <div class="chart-note centered">Why this chart: year uses horizontal position and fee uses vertical position, with numeric axes. Calendar year is an interval scale — differences make sense, but 2000 isn't twice 1000 as a quantity — while fee is a ratio scale. Position is ranked first for quantitative data in Mackinlay's table, so it's our main way to compare fees. Player role is nominal and uses hue. Circle size also grows with fee as an extra cue, but since the radius scale starts at 4 pixels, circle area isn't exactly proportional to fee — we read exact amounts from the axis and tooltip, not from circle size.</div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2: CLUBS ==================== -->
+<section class="page-section" id="page-clubs">
+  <div class="hero hero-clubs">
+    <div class="hero-tag">Chapter 2</div>
+    <h1>Compare Clubs</h1>
+    <p class="lead">History, valuation, and global reach — see who leads in value, age, and spending.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <div class="panel-title">Club Ranking</div>
+        <div class="panel-desc">Up to 15 of our 25 clubs, ranked by the selected measure. Value means squad market value; transfer spending only covers deals in this sample.</div>
+      </div>
+      <div class="control-row">
+        <div class="control-group"><label>Rank By</label>
+          <div class="toggle-group" id="rank-toggle">
+            <button class="toggle-btn active" data-val="value">Most Valuable</button>
+            <button class="toggle-btn" data-val="spending">Highest Transfer Spending</button>
+            <button class="toggle-btn" data-val="foundedAsc">Oldest Clubs</button>
+          </div>
+        </div>
+        <div class="control-group"><label>League</label><select id="club-league-filter"><option value="all">All Leagues</option></select></div>
+      </div>
+    </div>
+    <div id="rank-viz" style="min-height:640px;"></div>
+    <div id="rank-legend" class="chip-row" style="margin-top:14px;"></div>
+    <div class="chart-note">Why this chart: squad value, spending and age are quantitative (ratio scale). Bar length, starting at zero, shows the chosen amount; the vertical position shows the resulting order. Length is ranked second for quantitative data, right after position. Hue identifies the league, without giving leagues an order.</div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 3: GLOBAL FAN BASE ==================== -->
+<section class="page-section" id="page-fanbase">
+  <div class="hero hero-fanbase">
+    <div class="hero-tag">Chapter 3</div>
+    <h1>Global Fan Reach</h1>
+    <p class="lead">Compare reported social-media followings for 25 selected clubs, then compare totals by the countries where those clubs are based.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <div class="panel-title">How many social-media followers?</div>
+        <div class="panel-desc">Circle area shows the May 2026 total across Facebook, Instagram, TikTok, X and YouTube, from the CIES report. Follows are not unique people. Click a bubble to highlight it.</div>
+      </div>
+    </div>
+    <div id="fan-bubble-viz" style="min-height:520px;"></div>
+    <div id="fan-legend" class="flex-between" style="margin-top:12px;"></div>
+    <div class="chart-note">Why this chart: circle area is proportional to the reported follower count, using d3.pack(). This lets us compare large and small communities, but close values are harder to compare than bar lengths. Hue identifies the league. The circles' positions come from the packing algorithm and don't encode a country, a rank or another quantity — we chose this layout to illustrate area as a different quantitative visual variable than the ones used elsewhere.</div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <div class="panel-title">Squad value and followers by country</div>
+        <div class="panel-desc">A bivariate choropleth: each country is shaded by two variables at once — total squad market value and reported followers of the sampled clubs based there, each divided into three ordered classes. This shows club locations, not where followers live. Hover a country for the breakdown.</div>
+      </div>
+    </div>
+    <div id="choropleth-viz" style="min-height:560px;"></div>
+    <div class="chart-note">Why this chart: position locates countries geographically. For each country in our sample we calculate total squad value and total reported followers, then split each total into three ordered classes with d3.scaleQuantile(). A 3x3 palette combines these classes: one direction gets redder with squad value, the other bluer with followers, and the high/high corner is darker. This combines hue with changes in lightness. Position can't be reassigned to these two totals without losing the map, so color is the design choice we made instead — proportional symbols or separate maps would also have worked.</div>
+    <div id="choropleth-legend" style="margin-top:14px;"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="disclaimer">Data: 63 selected transfers and 25 clubs. Followers use one CIES snapshot (May 2026, five platforms); they are not unique supporters. Squad values are dated Transfermarkt estimates reported by the cited publications. Transfer fees are approximate reported amounts; bonus treatment and historical conversions are documented per transfer. Sources: <a href="data/club-sources.csv">club data</a> · <a href="data/transfer-sources.csv">transfers</a>.</div>
+  <div>The Global Football Ecosystem — built with D3.js · Map: <a href="https://github.com/topojson/world-atlas">Natural Earth / world-atlas</a></div>
+</footer>
+
+<script src="js/data.js?v=7"></script>
+<script src="js/main.js?v=7"></script>
+<script src="js/transfer-map.js?v=7"></script>
+<script src="js/transfers.js?v=7"></script>
+<script src="js/clubs.js?v=7"></script>
+<script src="js/fanbase.js?v=7"></script>
+</body>
+</html>

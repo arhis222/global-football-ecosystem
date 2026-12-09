@@ -1,0 +1,26 @@
+id,name,country,city,league,founded,value,fanBase,growth,stadium,capacity,lat,lon,titles,ucl
+RMA,Real Madrid,Spain,Madrid,La Liga,1902,1460,487.6,2.9,Santiago Bernabéu,81044,40.4531,-3.6883,36,15
+FCB,FC Barcelona,Spain,Barcelona,La Liga,1899,1260,441.8,3.4,Spotify Camp Nou,99354,41.3809,2.1228,27,5
+ATM,Atlético Madrid,Spain,Madrid,La Liga,1903,696,91.4,13.9,Cívitas Metropolitano,68456,40.4362,-3.5995,11,0
+MUN,Manchester United,England,Manchester,Premier League,1878,924.3,238.6,2.1,Old Trafford,74310,53.4631,-2.2913,20,3
+MCI,Manchester City,England,Manchester,Premier League,1880,1430,187.8,4.6,Etihad Stadium,53400,53.4831,-2.2004,9,1
+LIV,Liverpool,England,Liverpool,Premier League,1892,1030,179.2,7.5,Anfield,61276,53.4308,-2.9608,19,6
+ARS,Arsenal,England,London,Premier League,1886,1330,118.5,3.9,Emirates Stadium,60704,51.5549,-0.1084,13,0
+CHE,Chelsea,England,London,Premier League,1905,1080,156.5,2.4,Stamford Bridge,40343,51.4816,-0.1909,6,2
+TOT,Tottenham Hotspur,England,London,Premier League,1882,824,112.2,3.8,Tottenham Hotspur Stadium,62850,51.6043,-0.0664,2,0
+BAY,Bayern Munich,Germany,Munich,Bundesliga,1900,1040,165.2,10.8,Allianz Arena,75024,48.2188,11.6247,33,6
+BVB,Borussia Dortmund,Germany,Dortmund,Bundesliga,1909,564.45,64.6,7.3,Signal Iduna Park,81365,51.4926,7.4517,8,1
+JUV,Juventus,Italy,Turin,Serie A,1897,618.7,178.3,1.9,Allianz Stadium,41507,45.1096,7.6413,36,2
+ACM,AC Milan,Italy,Milan,Serie A,1899,474.35,81,3.5,San Siro,75923,45.4781,9.124,19,7
+INT,Inter Milan,Italy,Milan,Serie A,1908,730.3,82.7,17.7,San Siro,75923,45.4781,9.124,20,3
+NAP,Napoli,Italy,Naples,Serie A,1926,432.5,20.1,3,Diego Armando Maradona,54726,40.8279,14.193,3,0
+PSG,Paris Saint-Germain,France,Paris,Ligue 1,1970,1360,208.1,4.4,Parc des Princes,47929,48.8414,2.253,12,0
+GS,Galatasaray,Turkey,Istanbul,Süper Lig,1905,337,54.6,1.7,Rams Park,52223,41.1039,28.9917,24,0
+SLB,Benfica,Portugal,Lisbon,Liga Portugal,1904,374.5,13,6.1,Estádio da Luz,64642,38.7527,-9.1846,38,0
+FCP,FC Porto,Portugal,Porto,Liga Portugal,1893,464.8,12.1,5.2,Estádio do Dragão,50033,41.1617,-8.5839,30,2
+AJA,Ajax,Netherlands,Amsterdam,Eredivisie,1900,218.7,26.9,0,Johan Cruyff Arena,55865,52.3143,4.9419,36,4
+FLA,Flamengo,Brazil,Rio de Janeiro,Brasileirão,1895,219.2,71.6,7.8,Maracanã,78838,-22.9121,-43.2302,8,0
+COR,Corinthians,Brazil,São Paulo,Brasileirão,1910,154.3,43.1,3.5,Neo Química Arena,49205,-23.5453,-46.4742,7,0
+BOC,Boca Juniors,Argentina,Buenos Aires,Liga Profesional,1905,111.375,31,2.1,La Bombonera,54000,-34.6356,-58.3648,35,0
+RIV,River Plate,Argentina,Buenos Aires,Liga Profesional,1901,124.5,30.3,2,Estadio Monumental,70074,-34.5453,-58.4497,38,0
+AHL,Al Ahly,Egypt,Cairo,Egyptian Premier League,1907,48.95,60.1,4.1,Cairo International Stadium,74100,30.0659,31.3234,43,0
