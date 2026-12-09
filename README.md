@@ -2,16 +2,15 @@
 
 **An interactive D3.js dashboard exploring football transfers, club finances and social-media reach.**
 
-Group project for the **Visualisation de Données** course at Polytech Grenoble.
+Interactive project for the **Visualisation de Données** course at Polytech Grenoble.
 
-## Team
+## Contributors
 
 - **Arhan UNAY**
-- **Hani Dirani SAFAWI**
 - **Rayyan BACHARI**
 - **Rayan HEDIDAR**
 
-This repository is Arhan UNAY's portfolio copy of the group project. The team originally collaborated in [Hani-099/global-football-ecosystem](https://github.com/Hani-099/global-football-ecosystem).
+This portfolio repository is based on the [upstream repository](https://github.com/Hani-099/global-football-ecosystem).
 
 ## Explore the dashboard
 
@@ -87,4 +86,4 @@ Per-record references retain source dates and audit notes. The dashboard is a hi
 - Geographic boundaries: [Natural Earth / world-atlas](https://github.com/topojson/world-atlas).
 - Club values and transfer fees: the publications linked in the two source CSV files.
 
-Third-party libraries and datasets retain their respective licences and terms. All four team members are credited above.
+Third-party libraries and datasets retain their respective licences and terms.
